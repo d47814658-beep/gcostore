@@ -47,11 +47,14 @@ const ProductTable = ({ products, onEdit, onDelete, onToggle }: ProductTableProp
             {products.map((p) => (
               <tr key={p.id} className="border-b border-border/50 hover:bg-secondary/30 transition-colors">
                 <td className="py-3 px-3">
-                  {p.image_url ? (
-                    <img src={p.image_url} alt={p.nom} className="w-10 h-10 object-cover rounded" />
-                  ) : (
-                    <div className="w-10 h-10 bg-secondary rounded" />
-                  )}
+                {(() => {
+                    const mainImg = p.produit_images?.find((img) => img.ordre === 0) || p.produit_images?.[0];
+                    return mainImg ? (
+                      <img src={mainImg.image_url} alt={p.nom} className="w-10 h-10 object-cover rounded" />
+                    ) : (
+                      <div className="w-10 h-10 bg-secondary rounded" />
+                    );
+                  })()}
                 </td>
                 <td className="py-3 px-3 font-medium text-foreground">{p.nom}</td>
                 <td className="py-3 px-3 text-muted-foreground hidden md:table-cell">{p.marque}</td>

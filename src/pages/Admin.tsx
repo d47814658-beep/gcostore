@@ -34,7 +34,10 @@ const Admin = () => {
   }, [navigate]);
 
   const fetchProducts = async () => {
-    const { data } = await supabase.from('produits').select('*').order('created_at', { ascending: false });
+    const { data } = await supabase
+      .from('produits')
+      .select('*, produit_images(*)')
+      .order('created_at', { ascending: false });
     setProducts(data || []);
     setLoading(false);
   };
