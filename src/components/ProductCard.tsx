@@ -20,7 +20,7 @@ const ProductCard = ({ product, onClick }: ProductCardProps) => {
       onClick={onClick}
       className="group bg-card border border-border rounded-lg overflow-hidden cursor-pointer transition-all duration-200 hover:border-l-2 hover:border-l-primary"
     >
-      <div className="aspect-square bg-secondary/50 flex items-center justify-center p-4">
+      <div className="aspect-square bg-secondary/50 flex items-center justify-center p-8">
         {mainImage ? (
           <img
             src={mainImage.image_url}
