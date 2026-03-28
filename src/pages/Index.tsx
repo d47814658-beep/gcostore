@@ -19,6 +19,9 @@ const Index = () => {
   const [showSearch, setShowSearch] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Produit | null>(null);
 
+  useLocalBusinessSchema();
+  useProductSchema(selectedProduct);
+
   useEffect(() => {
     fetchProducts();
   }, []);

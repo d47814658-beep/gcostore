@@ -22,7 +22,7 @@ const ProductCard = ({ product, onClick }: ProductCardProps) => {
         {product.image_url ? (
           <img
             src={product.image_url}
-            alt={product.nom}
+            alt={`${product.nom} ${product.marque} - GCO Store Cotonou Bénin`}
             className="w-full h-full object-contain"
             loading="lazy"
           />
