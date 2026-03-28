@@ -9,6 +9,7 @@ import ProductModal from '@/components/ProductModal';
 import WhatsAppFloat from '@/components/WhatsAppFloat';
 import Footer from '@/components/Footer';
 import { PackageOpen } from 'lucide-react';
+import { useLocalBusinessSchema, useProductSchema } from '@/hooks/use-seo';
 
 const Index = () => {
   const [products, setProducts] = useState<Produit[]>([]);
