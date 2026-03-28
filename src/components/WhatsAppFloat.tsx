@@ -1,4 +1,5 @@
 import { getWhatsAppBase } from '@/lib/whatsapp';
+import whatsappIcon from '@/assets/whatsapp-icon.png';
 
 const WhatsAppFloat = () => {
   return (
@@ -6,9 +7,9 @@ const WhatsAppFloat = () => {
       href={getWhatsAppBase()}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-40 inline-flex items-center px-5 py-3 rounded-full bg-whatsapp text-whatsapp-foreground font-semibold shadow-lg hover:opacity-90 transition-opacity"
+      className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full shadow-lg hover:scale-110 transition-transform"
     >
-      WhatsApp
+      <img src={whatsappIcon} alt="Contacter GCO Store sur WhatsApp" className="w-full h-full" />
     </a>
   );
 };
