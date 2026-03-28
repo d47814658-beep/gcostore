@@ -21,7 +21,7 @@ const ProductModal = ({ product, onClose }: ProductModalProps) => {
 
         <div className="aspect-square bg-secondary/50 flex items-center justify-center p-12 rounded-t-xl">
           {product.image_url ? (
-            <img src={product.image_url} alt={product.nom} className="w-full h-full object-contain" />
+            <img src={product.image_url} alt={`${product.nom} ${product.marque} - Disponible chez GCO Store Cotonou`} className="w-full h-full object-contain" />
           ) : (
             <Monitor className="w-24 h-24 text-muted-foreground/30" />
           )}
