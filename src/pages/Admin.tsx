@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { supabase, type Produit } from '@/lib/supabase';
 import ProductTable from '@/components/admin/ProductTable';
 import ProductForm from '@/components/admin/ProductForm';
+import logo from '@/assets/logo.png';
 import { Plus, LogOut } from 'lucide-react';
 
 const Admin = () => {
@@ -70,7 +71,10 @@ const Admin = () => {
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
         <div className="container mx-auto px-6 h-16 flex items-center justify-between">
-          <h1 className="text-lg font-bold text-foreground">GCO STORE — Admin</h1>
+          <div className="flex items-center gap-2">
+            <img src={logo} alt="GCO Store" className="h-8" />
+            <h1 className="text-lg font-bold text-foreground">Admin</h1>
+          </div>
           <button onClick={handleLogout} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
             <LogOut className="w-4 h-4" />
             Déconnexion
