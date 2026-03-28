@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
 import { LogIn } from 'lucide-react';
+import logo from '@/assets/logo.png';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -27,9 +28,10 @@ const Login = () => {
   return (
     <div className="min-h-screen flex items-center justify-center px-6 bg-background">
       <div className="w-full max-w-sm">
-        <h1 className="text-2xl font-bold text-foreground text-center mb-8">
-          GCO STORE Admin
-        </h1>
+        <div className="flex flex-col items-center mb-8">
+          <img src={logo} alt="GCO Store" className="h-16 mb-3" />
+          <h1 className="text-xl font-bold text-foreground">Admin</h1>
+        </div>
 
         <form onSubmit={handleLogin} className="space-y-4">
           {error && (
