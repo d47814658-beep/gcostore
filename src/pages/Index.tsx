@@ -29,7 +29,7 @@ const Index = () => {
   const fetchProducts = async () => {
     const { data } = await supabase
       .from('produits')
-      .select('*')
+      .select('*, produit_images(*)')
       .eq('disponible', true)
       .order('created_at', { ascending: false });
     setProducts(data || []);

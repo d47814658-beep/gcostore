@@ -53,6 +53,8 @@ export function useProductSchema(product: Produit | null) {
   useEffect(() => {
     if (!product) return;
 
+    const mainImage = product.produit_images?.find((img) => img.ordre === 0) || product.produit_images?.[0];
+
     const schema = {
       '@context': 'https://schema.org',
       '@type': 'Product',
@@ -61,7 +63,7 @@ export function useProductSchema(product: Produit | null) {
       description:
         product.description ||
         `${product.nom} ${product.marque} disponible chez GCO Store Cotonou - Livraison Abomey-Calavi`,
-      image: product.image_url || undefined,
+      image: mainImage?.image_url || undefined,
       category: product.categorie,
       offers: {
         '@type': 'Offer',

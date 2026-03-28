@@ -8,6 +8,8 @@ interface ProductCardProps {
 }
 
 const ProductCard = ({ product, onClick }: ProductCardProps) => {
+  const mainImage = product.produit_images?.find((img) => img.ordre === 0) || product.produit_images?.[0];
+
   const handleWhatsApp = (e: React.MouseEvent) => {
     e.stopPropagation();
     window.open(getWhatsAppUrl(product.nom, product.prix), '_blank');
@@ -19,9 +21,9 @@ const ProductCard = ({ product, onClick }: ProductCardProps) => {
       className="group bg-card border border-border rounded-lg overflow-hidden cursor-pointer transition-all duration-200 hover:border-l-2 hover:border-l-primary"
     >
       <div className="aspect-square bg-secondary/50 flex items-center justify-center p-8">
-        {product.image_url ? (
+        {mainImage ? (
           <img
-            src={product.image_url}
+            src={mainImage.image_url}
             alt={`${product.nom} ${product.marque} - GCO Store Cotonou Bénin`}
             className="w-full h-full object-contain"
             loading="lazy"

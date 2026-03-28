@@ -5,6 +5,14 @@ const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIU
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
+export type ProduitImage = {
+  id: string;
+  produit_id: string;
+  image_url: string;
+  ordre: number;
+  created_at: string;
+};
+
 export type Produit = {
   id: string;
   nom: string;
@@ -12,7 +20,7 @@ export type Produit = {
   categorie: string;
   description: string | null;
   prix: number;
-  image_url: string | null;
   disponible: boolean;
   created_at: string;
+  produit_images?: ProduitImage[];
 };
