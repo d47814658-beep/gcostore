@@ -9,6 +9,7 @@ import ProductModal from '@/components/ProductModal';
 import WhatsAppFloat from '@/components/WhatsAppFloat';
 import Footer from '@/components/Footer';
 import { PackageOpen } from 'lucide-react';
+import { useLocalBusinessSchema, useProductSchema } from '@/hooks/use-seo';
 
 const Index = () => {
   const [products, setProducts] = useState<Produit[]>([]);
@@ -17,6 +18,9 @@ const Index = () => {
   const [search, setSearch] = useState('');
   const [showSearch, setShowSearch] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Produit | null>(null);
+
+  useLocalBusinessSchema();
+  useProductSchema(selectedProduct);
 
   useEffect(() => {
     fetchProducts();
