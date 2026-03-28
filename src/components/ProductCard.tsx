@@ -1,4 +1,4 @@
-import { MessageCircle, Monitor } from 'lucide-react';
+import { Monitor } from 'lucide-react';
 import type { Produit } from '@/lib/supabase';
 import { formatPrice, getWhatsAppUrl } from '@/lib/whatsapp';
 
@@ -42,9 +42,8 @@ const ProductCard = ({ product, onClick }: ProductCardProps) => {
         </p>
         <button
           onClick={handleWhatsApp}
-          className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:opacity-80 transition-opacity"
+          className="mt-3 text-sm font-medium text-primary hover:opacity-80 transition-opacity"
         >
-          <MessageCircle className="w-4 h-4" />
           Commander via WhatsApp
         </button>
       </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { X, MessageCircle, Monitor, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, Monitor, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Produit, ProduitImage } from '@/lib/supabase';
 import { formatPrice, getWhatsAppUrl } from '@/lib/whatsapp';
 
@@ -89,9 +89,8 @@ const ProductModal = ({ product, onClose }: ProductModalProps) => {
             href={getWhatsAppUrl(product.nom, product.prix)}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity"
+            className="mt-6 w-full inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity"
           >
-            <MessageCircle className="w-5 h-5" />
             Commander via WhatsApp
           </a>
         </div>
